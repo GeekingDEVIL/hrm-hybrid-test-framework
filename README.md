@@ -1,7 +1,7 @@
-# OrangeHRM Hybrid Automation Framework
+# HRM Hybrid Test Framework
 
-[![CI - Hybrid Automation Suite](https://github.com/geekingdevil/orangehrm-hybrid-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/geekingdevil/orangehrm-hybrid-automation-framework/actions/workflows/ci.yml)
-[![Allure Report](https://img.shields.io/badge/Allure-report-orange?logo=qameta)](https://geekingdevil.github.io/orangehrm-hybrid-automation-framework/)
+[![CI - Hybrid Automation Suite](https://github.com/GeekingDEVIL/hrm-hybrid-test-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/GeekingDEVIL/hrm-hybrid-test-framework/actions/workflows/ci.yml)
+[![Allure Report](https://img.shields.io/badge/Allure-report-orange?logo=qameta)](https://geekingdevil.github.io/hrm-hybrid-test-framework/)
 ![Java](https://img.shields.io/badge/Java-21-blue?logo=openjdk)
 ![Selenium](https://img.shields.io/badge/Selenium-4.27-43B02A?logo=selenium&logoColor=white)
 ![Rest Assured](https://img.shields.io/badge/Rest%20Assured-5.5-green)

@@ -5,10 +5,10 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.orangehrm</groupId>
-  <artifactId>orangehrm-hybrid-automation-framework</artifactId>
+  <artifactId>hrm-hybrid-test-framework</artifactId>
   <version>1.0.0</version>
   <packaging>jar</packaging>
-  <name>OrangeHRM Hybrid Automation Framework</name>
+  <name>HRM Hybrid Test Framework</name>
   <description>Selenium + Rest Assured hybrid test automation framework with Cucumber (BDD), TestNG and Allure</description>
 
   <properties>
