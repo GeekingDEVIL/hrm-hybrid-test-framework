@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Product defects",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(expected|Expected|AssertionError).*"
+  },
+  {
+    "name": "Test infrastructure problems",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(TimeoutException|NoSuchElementException|WebDriverException|SessionNotCreated).*"
+  },
+  {
+    "name": "Skipped / pending",
+    "matchedStatuses": ["skipped"]
+  }
+]

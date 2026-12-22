@@ -1,0 +1,22 @@
+# Build output
+target/
+allure-results/
+allure-report/
+.allure/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & local overrides
+logs/
+*.log
+local.properties
