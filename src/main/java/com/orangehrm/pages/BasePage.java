@@ -6,8 +6,10 @@ import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
@@ -46,11 +48,30 @@ public abstract class BasePage {
         WaitUtils.clickable(driver, locator).click();
     }
 
+    /**
+     * Types into a field and verifies the value stuck. OrangeHRM forms show a loader
+     * ({@code .oxd-form-loader}) shortly after they render and re-render when it finishes,
+     * which wipes anything typed in between, so the input is re-checked and retried.
+     */
     protected void type(By locator, String text) {
-        WebElement element = find(locator);
-        element.click();
-        element.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
-        element.sendKeys(text);
+        final int attempts = 3;
+        for (int attempt = 1; attempt <= attempts; attempt++) {
+            try {
+                WaitUtils.loaderGone(driver);
+                WebElement element = find(locator);
+                element.click();
+                element.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+                element.sendKeys(text);
+                WaitUtils.loaderGone(driver);
+                if (text.equals(find(locator).getDomProperty("value"))) {
+                    return;
+                }
+                log.warn("Value typed into {} was reset by a form re-render, retrying ({}/{})", locator, attempt, attempts);
+            } catch (ElementClickInterceptedException | StaleElementReferenceException e) {
+                log.warn("Field {} not ready ({}), retrying ({}/{})", locator, e.getClass().getSimpleName(), attempt, attempts);
+            }
+        }
+        throw new IllegalStateException("Could not type '" + text + "' into " + locator + " after " + attempts + " attempts");
     }
 
     protected String textOf(By locator) {

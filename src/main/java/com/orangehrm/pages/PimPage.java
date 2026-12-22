@@ -45,6 +45,7 @@ public class PimPage extends BasePage {
     @Step("Click Add employee")
     public PimPage clickAdd() {
         click(ADD_BUTTON);
+        WaitUtils.loaderGone(driver);
         find(FIRST_NAME);
         return this;
     }
@@ -79,6 +80,7 @@ public class PimPage extends BasePage {
 
     @Step("Search employees by id '{employeeId}'")
     public PimPage searchByEmployeeId(String employeeId) {
+        WaitUtils.loaderGone(driver);
         type(SEARCH_EMPLOYEE_ID, employeeId);
         click(SEARCH_BUTTON);
         WaitUtils.loaderGone(driver);
@@ -87,6 +89,7 @@ public class PimPage extends BasePage {
 
     @Step("Search employees by name '{name}'")
     public PimPage searchByEmployeeName(String name) {
+        WaitUtils.loaderGone(driver);
         type(SEARCH_EMPLOYEE_NAME, name);
         click(SEARCH_BUTTON);
         WaitUtils.loaderGone(driver);

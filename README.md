@@ -55,7 +55,7 @@ A **hybrid UI + API test automation framework** for the [OrangeHRM open-source d
 | UI     | Login (valid, invalid, empty, logout)  | 4 (+ outline rows) |
 | UI     | Dashboard widgets, side-menu navigation, menu search | 3 (+ outline rows) |
 | UI     | PIM: add employee, search by id        | 2 |
-| API    | PIM employees: list, CRUD, validation, 404 | 4 |
+| API    | PIM employees: list, CRUD, validation, invalid parameter | 4 |
 | API    | Admin users: list + schema, unauthenticated | 2 |
 | Hybrid | Create via API → verify in UI; add via UI → verify via API | 2 |
 

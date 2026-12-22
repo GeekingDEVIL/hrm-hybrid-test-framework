@@ -52,8 +52,13 @@ public final class WaitUtils {
         return waiter(driver).until(condition);
     }
 
-    /** OrangeHRM shows a full-page spinner while loading; wait for it to disappear. */
+    /**
+     * OrangeHRM shows a full-page spinner while a page loads and a form-level loader
+     * ({@code .oxd-form-loader}) while a form fetches its dropdown data. Typing into a
+     * form before that loader disappears is lost when Vue re-renders, so wait for both.
+     */
     public static void loaderGone(WebDriver driver) {
         invisible(driver, By.cssSelector(".oxd-loading-spinner"));
+        invisible(driver, By.cssSelector(".oxd-form-loader"));
     }
 }

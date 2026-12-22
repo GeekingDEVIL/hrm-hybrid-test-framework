@@ -90,10 +90,20 @@ public final class DriverFactory {
                 if (!binary.isBlank()) {
                     options.setBinary(binary);
                 }
+                proxyServer().ifPresent(proxy -> options.addArguments("--proxy-server=" + proxy));
                 return options;
             }
             default -> throw new IllegalArgumentException("Unsupported browser: " + browser);
         }
+    }
+
+    /** Corporate / CI egress proxy taken from HTTPS_PROXY or HTTP_PROXY, if set. */
+    private static java.util.Optional<String> proxyServer() {
+        String proxy = System.getenv("HTTPS_PROXY");
+        if (proxy == null || proxy.isBlank()) {
+            proxy = System.getenv("HTTP_PROXY");
+        }
+        return proxy == null || proxy.isBlank() ? java.util.Optional.empty() : java.util.Optional.of(proxy.trim());
     }
 
     private static WebDriver createLocal(String browser, AbstractDriverOptions<?> options) {
