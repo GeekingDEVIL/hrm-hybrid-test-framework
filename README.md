@@ -126,7 +126,7 @@ mvn allure:report       # static report in target/site/allure-maven-plugin
 
 `.github/workflows/ci.yml` runs on every push and pull request to `main`, nightly at 02:30 UTC, and on demand (`workflow_dispatch`) with a custom tag expression and browser.
 
-1. **test** – JDK 21 + Chrome, `mvn clean test`, uploads Allure results, Cucumber HTML/JSON/JUnit reports and logs, and publishes a JUnit summary on the run.
+1. **test** – JDK 21 + Chrome, `mvn clean test`, uploads Allure results, Cucumber HTML/JSON/JUnit reports and logs, and publishes a JUnit summary on the run. Because the UI scenarios share the public demo with other people, a scenario that fails is run once more on its own from Cucumber's rerun file; the job is red only when it fails twice, and the first pass stays in the report.
 2. **allure-report** – merges history from the `gh-pages` branch, generates the Allure report and deploys it to GitHub Pages.
 
 After the first run on `main`, enable **Settings → Pages → Deploy from branch → `gh-pages`** to make the live report available at the badge link above.

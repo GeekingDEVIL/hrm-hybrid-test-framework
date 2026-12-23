@@ -56,6 +56,8 @@ jobs:
         uses: browser-actions/setup-firefox@v1
 
       - name: Run tests
+        id: first_pass
+        continue-on-error: true
         env:
           BROWSER: ${{ github.event.inputs.browser || 'chrome' }}
           HEADLESS: "true"
@@ -66,6 +68,25 @@ jobs:
           fi
           echo "Running with tags: $TAGS on $BROWSER"
           mvn -B -ntp clean test -Dcucumber.tags="$TAGS" -Dbrowser="$BROWSER" -Dheadless=true -Dthreads=2
+
+      # The UI scenarios run against the shared public OrangeHRM demo, which other people are
+      # using at the same time. A scenario that failed there is run once more, alone, from the
+      # rerun file Cucumber wrote; the job is red only if it fails twice. The first pass's
+      # results are kept (first-pass.xml, and the retry shows as a retry in Allure).
+      - name: Retry failed scenarios once
+        if: steps.first_pass.outcome == 'failure'
+        env:
+          BROWSER: ${{ github.event.inputs.browser || 'chrome' }}
+          HEADLESS: "true"
+        run: |
+          RERUN=target/cucumber-reports/rerun.txt
+          if [ ! -s "$RERUN" ]; then
+            echo "::error::The first pass failed without writing a rerun file, so this is not a flaky scenario."
+            exit 1
+          fi
+          echo "Retrying $(wc -l < "$RERUN") scenario(s):"; cat "$RERUN"
+          cp target/cucumber-reports/cucumber.xml target/cucumber-reports/first-pass.xml
+          mvn -B -ntp test -Dcucumber.features=@"$RERUN" -Dbrowser="$BROWSER" -Dheadless=true -Dthreads=1
 
       - name: Upload Allure results
         if: always()
@@ -90,7 +111,7 @@ jobs:
         uses: dorny/test-reporter@v1
         with:
           name: Cucumber results
-          path: target/cucumber-reports/cucumber.xml
+          path: target/cucumber-reports/*.xml
           reporter: java-junit
           fail-on-error: false
 
